@@ -18,8 +18,8 @@ private const val PREFS = "updates"
 private const val DAY_MS = 24L * 3600 * 1000
 
 /**
- * App-update card. [manual] = Settings screen: always shows a "Check for updates" button.
- * Otherwise (Home): checks quietly at most once a day and only appears when a newer version exists.
+ * App-update card. Checks quietly at most once a day when the app opens. [manual] = always show the version and a
+ * "Check for updates" button (Home and Settings); otherwise the card only appears when a newer version exists.
  * The only thing sent is a plain GET of version.json – no data about you or your photos.
  */
 @Composable
@@ -49,7 +49,7 @@ fun UpdateCard(manual: Boolean) {
 
     LaunchedEffect(Unit) {
         val last = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getLong("lastCheck", 0)
-        if (!manual && System.currentTimeMillis() - last > DAY_MS) doCheck(false)
+        if (System.currentTimeMillis() - last > DAY_MS) doCheck(false)
     }
 
     val i = info

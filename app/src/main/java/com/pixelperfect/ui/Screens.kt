@@ -54,7 +54,7 @@ fun HomeScreen(vm: MainViewModel, onSelect: () -> Unit, onSettings: () -> Unit, 
                 Icon(Icons.Default.AddPhotoAlternate, null); Spacer(Modifier.width(8.dp)); Text("Select Photos")
             }
             Text("Everything happens on this device. Your original photos are never changed or deleted. Finished photos are saved straight to your gallery. You can also share photos to PixelPerfect from any gallery or editor.", style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(vertical = 8.dp))
-            UpdateCard(manual = false)
+            UpdateCard(manual = true)
             SectionTitle("Recent optimizations")
             if (recent.isEmpty()) Text("Nothing yet – select some photos to start.", style = MaterialTheme.typography.bodyMedium)
             LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {

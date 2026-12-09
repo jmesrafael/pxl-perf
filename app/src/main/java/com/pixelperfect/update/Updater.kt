@@ -14,11 +14,12 @@ import java.net.URL
 import java.security.MessageDigest
 
 /**
- * Where the app looks for new versions. Set [URL] to the hosted `version.json` (https only), for example
- * "https://pixelperfect-updates.vercel.app/version.json". While it is blank the whole update feature stays hidden.
+ * Where the app looks for new versions (https only): the `version.json` attached to the LATEST release of the
+ * public releases repo. GitHub redirects "latest/download/<file>" to that release's file. While this is blank the whole
+ * update feature stays hidden. The releases repo only holds APKs + version.json; the source code repo stays private.
  */
 object UpdateConfig {
-    const val URL = ""
+    const val URL = "https://github.com/jmesrafael/pxl-perf-releases/releases/latest/download/version.json"
 }
 
 data class UpdateInfo(val versionCode: Int, val versionName: String, val apkUrl: String, val sha256: String, val notes: String)
