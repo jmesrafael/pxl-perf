@@ -19,7 +19,7 @@ import java.security.MessageDigest
  * update feature stays hidden. The releases repo only holds APKs + version.json; the source code repo stays private.
  */
 object UpdateConfig {
-    const val URL = "https://github.com/jmesrafael/pxl-perf-releases/releases/latest/download/version.json"
+    const val URL = "https://github.com/jmesrafael/pxl-perf/releases/latest/download/version.json"
 }
 
 data class UpdateInfo(val versionCode: Int, val versionName: String, val apkUrl: String, val sha256: String, val notes: String)

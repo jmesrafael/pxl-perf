@@ -1,6 +1,6 @@
 # One command: prepare + publish a GitHub release in the public releases repo (needs `gh` logged in).
 # Usage: .\tools\publish-release.ps1 -Apk C:\path\app-debug.apk -Notes "What changed"
-param([Parameter(Mandatory)][string]$Apk, [string]$Notes = "", [string]$Repo = "jmesrafael/pxl-perf-releases")
+param([Parameter(Mandatory)][string]$Apk, [string]$Notes = "", [string]$Repo = "jmesrafael/pxl-perf")
 & "$PSScriptRoot\make-update-manifest.ps1" -Apk $Apk -Notes $Notes -Repo $Repo
 $root = Split-Path $PSScriptRoot -Parent
 $ver = (Get-Content (Join-Path $root "release\version.json") -Raw | ConvertFrom-Json)

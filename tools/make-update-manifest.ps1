@@ -1,6 +1,6 @@
 # Prepares a release: copies the built APK + writes version.json into release\ (version read from app\build.gradle.kts).
-# Usage: .\tools\make-update-manifest.ps1 -Apk C:\path\app-debug.apk [-Notes "What changed"] [-Repo jmesrafael/pxl-perf-releases]
-param([Parameter(Mandatory)][string]$Apk, [string]$Notes = "", [string]$Repo = "jmesrafael/pxl-perf-releases")
+# Usage: .\tools\make-update-manifest.ps1 -Apk C:\path\app-debug.apk [-Notes "What changed"] [-Repo jmesrafael/pxl-perf]
+param([Parameter(Mandatory)][string]$Apk, [string]$Notes = "", [string]$Repo = "jmesrafael/pxl-perf")
 $root = Split-Path $PSScriptRoot -Parent
 $gradle = Get-Content (Join-Path $root "app\build.gradle.kts") -Raw
 $code = [int]([regex]::Match($gradle, 'versionCode\s*=\s*(\d+)').Groups[1].Value)
