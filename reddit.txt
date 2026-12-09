@@ -1,0 +1,969 @@
+A Definitive(ish) Guide to How Instagram Handles Images
+THIS POST HAS BEEN MASSIVELY REWRITTEN TO ADDRESS RECENT UPDATES AND BETTER EXPLAIN HOW THINGS WORK
+ 
+
+This is most definitely a work-in-progress, though a rather complete one at that. Just note that I'm actively making adjustments to this.
+
+CHANGELOG - The changelog has been moved to the stickied comment. If you're a returning reader, please check this to see what's been updated since your last visit.
+
+ 
+
+Shameless Plug
+If you found this guide helpful, please consider supporting me and my art. It took a lot of time to test how Instagram behaves and write this (and keep it up to date), and any amount means a lot and helps me to continue pursuing this passion! I also sell prints on my website!
+
+Introduction
+I've come across quite a lot of misinformation regarding how Instagram handles images (including from Meta themselves), so I've decided to put together this guide to clear things up. While I can't speak for Instagram directly, I've been researching this for quite some time now, and I'm fairly confident that this is one of, if not the most accurate and comprehensive guides on the topic.
+
+Firstly, a disclaimer:
+
+While I've tested everything I'm about to present extensively and stand by it, I can only speak for my own experiences, and cannot guarantee how potential factors that are unknown to me (such as any ongoing A/B testing or future updates) may affect you. Additionally, everything I'm about to discuss applies specifically to single-image posts (though what testing I've done seems to suggest Carousels follow the same rules). Other formats may behave similarly or completely differently, but I have not done sufficient testing for them to say anything definitive.
+
+Also as I don't work for Instagram or have access to their internal code, my testing can only discover so much about what's happening behind the scenes, and I've had to speculate in some places to the best of my technical knowledge and intuition. That doesn't really affect the accuracy of my findings here though. While I might not always know exactly why we get the end result we do, I do know that we get that end result, and that is the focus of this post. It's like being in a box with a button, and knowing that when you press the button the box moves forward, but you don't know for certain the exact mechanism attached to the button.
+
+Now is also a good time to mention that I don't have access to any iOS/macOS devices, and as such, cannot guarantee that the Instagram app on Apple devices functions the same as it does on Android. Going forward, any mention of the "app" refers specifically to the Android app, though you may find that its Apple counterpart behaves similarly in some cases.
+
+Finally, Instagram has been making a lot of changes lately, so I cannot guarantee how long this information will be accurate, but if I discover any changes, I'll do my best to reflect them here.
+
+With that out of the way, let's get on with the guide.
+
+Part 1 - Uploading Images
+This first part will cover the basic limitations that are imposed when uploading an image to Instagram. In later parts, I'll dive into more details about when and why you may want to self-impose additional limitations beyond these.
+
+You may be familiar with this paragraph:
+
+When you share a photo that has a width between 320 and 1080 pixels, we keep that photo at its original resolution as long as the photo's aspect ratio is between 1.91:1 and 3:4 (a width of 1080 pixels with a height between 566 and 1440 pixels). If the aspect ratio of your photo isn't supported, it will be cropped to fit a supported ratio. If you share a photo at a lower resolution, we enlarge it to a width of 320 pixels. If you share a photo at a higher resolution, we size it down to a width of 1080 pixels.
+
+It comes from Instagram's own article in their Help Center, Image resolution of photos you share on Instagram. It's also almost entirely a lie. (The rest of that article isn't much better, but we'll get to that later.)
+
+So how does it actually work? The first thing to note here is that your experience will differ quite a bit depending on whether you're using the app or the web UI. Let's start with the web UI.
+
+On the web UI, Instagram has four different modes you can pick from after selecting an image to upload: Original, 1:1, 4:5, and 16:9. If using the Original mode, Instagram will allow you to upload any image between the following aspect ratios (given in multiple formats for clarity):
+
+No wider than:
+
+27:14 OR ≈ 1.9286:1 OR ≈ 16:8.2963
+
+No taller than:
+
+75:101 OR ≈ 0.7426:1 OR 3:4.04
+
+Note again that for each case, the three given aspect ratios are just different ways of expressing the same aspect ratio.
+
+As you can see both the widest and tallest aspect ratios that you can upload from the web UI are wider and taller than Instagram's claimed limits, which are 1.91:1 and 3:4 respectively.
+
+If using the Original mode, and the selected image is either taller or wider than this range, you will be forced to crop it to either the tallest (if too tall) or widest (if too wide) allowed aspect ratio (as listed above) before continuing. For example, if you picked a 2:3 image and selected Original, you'd have to crop the image to 3:4.04. On the other hand, if you picked a 2:1 image, you'd be forced to crop it to 27:14.
+
+But the aspect ratio is only one part of the equation. What about the resolution? Well this gets even more complicated (and bringing it up is guaranteed to cause some pushback from those who don't understand the full picture as we'll explore here).
+
+Once again, Instagram's guide has lied here, and even more egregiously than the few decimal point differences of the aspect ratios. To understand how resolutions work, we first have to revisit aspect ratios briefly and establish three aspect ratio "zones". Zone 1 will be all aspect ratios from the widest allowed, 27:14, to 3:2. Zone 2 contains all aspect ratios from 3:2 to 1:1. Finally, Zone 3 runs from 1:1 to the tallest allowed, 3:4.04.
+
+For all images with an aspect ratio that falls within Zone 1, they are limited by width to a maximum of 2160 px across. To put it another way, the largest possible resolution any image with a Zone 1 aspect ratio can have is a resolution with 2160 px across. In Zone 1, as the aspect ratio gets more square, the maximum resolution increases, as the height can range from 1120 px at the widest, to 1440 px at 3:2.
+
+Once you reach Zone 2, however, this changes. All images within Zone 2 are limited not by width, but by height to a maximum of 1440 px tall. As just mentioned, that means the largest possible resolution for a 3:2 image, which sits at the boundary between Zone 1 and Zone 2, is 2160 x 1440. From this point, as you continue approaching a square, the maximum resolution decreases, as instead of adding pixels to the height, you're now removing them from the width.
+
+At 1:1, you then have a maximum resolution of 1440 x 1440, and you enter Zone 3. In Zone 3, you are once again limited by width, but this time to a maximum of 1440 px wide. As your aspect ratio grows taller, your maximum resolution again increases, as you're now back to adding pixels to the height. This continues until you reach 3:4.04 with a maximum resolution of 1440 x 1939.
+
+Regardless of the resolution of your image, when uploading, you are first given the opportunity to crop it. This includes both setting the aspect ratio, as well as zooming into a smaller area of the image. Remember that if your image's aspect ratio is too wide or too tall, you'll be forced to crop either to the widest or tallest allowed aspect ratio respectively if using the Original option, or to one in between using the 1:1, 4:5, and 16:9 options. Once you set your crop, the resolution of the selected area is measured. Instagram then checks the aspect ratio of the selected area to determine what the resolution limits for that aspect ratio are, and it's only at this point that it's determined if scaling is required. If the resolution of your selected area is larger than the resolution limit for your selected area's aspect ratio, your image is scaled down until it meets the limit. If the resolution of your selected area is smaller than the resolution limit for your selected area's aspect ratio, then it remains unchanged.
+
+On the app, this is quite a bit simpler actually, though unfortunately it's also quite a bit worse in terms of quality. Almost everything I've said above still applies, except that the allowed aspect ratio range actually runs from 1.91:1 to 3:4 (possibly one of the few truths in their documentation), and the resolution is capped at a maximum width of 1440 px wide across that entire range (so their guide is still wrong in that regard).
+
+u/NoirAngelPhotography - A chart summarizing most of the important bits from Part 1
+A chart summarizing most of the important bits from Part 1
+Part 2 - Image Processing and Presentation
+When you press the "Share" button to post your image, this is when the scaling mentioned at the end of the previous section is applied, if necessary. If not, it is uploaded mostly as-is. All images uploaded to Instagram are somewhat compressed so it'll never be 100% the same, but if this scaling occurs, additional more visible compression is added. From here on, I'll be refering to the image at this point in the process as the "primary" to avoid confusing terms like "original" (which I'll mainly reserve for the image in the state it was in prior to uploading).
+
+This primary image is not always directly used on Instagram, however. In addition to the primary image, Instagram automatically generates copies of the primary that are scaled to widths of 1080 px, 720 px, 640 px, 480 px, 320 px, and 240 px and stores those on its servers as well. If the resolution of the primary image is at or under any of these widths, it only generates scaled copies that are smaller than the primary, and for all intents and purposes, the primary image is treated as the "scaled" version for all the widths that are the same as or larger than the primary. For example, if the primary image is 720 x 960, then it will only generate scaled copies for the widths that are 640 px and smaller, and the primary image will be treated as the 1080 px and 720 px copy.
+
+Then, in some parts of Instagram's web UI, rather than using the primary image, the browser determines the actual width that the image will be displayed at (how many pixels in width the image will actually take up on the screen), and based on this value, it tries to use whichever scaled copy it believes to be the best fit for that width. Different browsers handle this differently, and I've also seen this behavior be completely bugged to the point where the browser refused to load anything but the 640 px-wide copy. If the width of the primary image is smaller than the width the browser believes to be the best fit, then primary image is displayed. Instagram's algorithm for downscaling images isn't the best, so these scaled copies suffer a decent amount from compression and show noticeable artifacting if you take a closer look.
+
+You may have noticed that the width of the largest scaled copy is 1080 px. This means that in any areas where Instagram has chosen to display scaled copies, images can only ever be displayed up to a width of 1080 px. If the primary image's resolution was 1080 px or less in width, your image would be shown without rescaling, if the browser determined the 1080 px image (and not a smaller size) was the best fit for that area. Note that uploading images at a width of 1080 px is not a guaranteed method for avoiding rescaling, as the browser could always determine a smaller size is best for whatever reason (like I said this behavior varies by browser, and isn't always reliable either). This coding oversight is the source of all the claims (including from Instagram themselves) that Instagram only supports images up to a width of 1080 px.
+
+However, as I stated before, this limitation only applies to some parts of the web UI. Other parts of the web UI are hard-coded to always load the primary image, rather than using a downscaled copy. But where Instagram chooses to use the primary image vs. a scaled copy is rather odd.
+
+On the web UI, the primary image is shown in the following places:
+
+Profile grids (see Note 3)
+
+Scrolling feeds (such as the home feed) (see Note 3)
+
+Individual post pages, if opened from notifications (the URL is formatted as such: https://www.instagram.com/p/<POST ID>/)
+
+Individual post pages, if opened by opening an image in a new tab from a profile grid (the URL is formatted as such: https://www.instagram.com/<USERNAME>/p/<POST ID>/) (This used to be in the other group below, but was recently changed!)
+
+But in these places (now just one place), a scaled copy is shown instead:
+
+Full post pop-up view which opens when you click an image on a profile grid
+
+You may have noticed something strange here. For whatever reason, while Instagram is already serving the primary image to the browser (in your profile grid), instead of simply showing that image (which is now locally cached) at a larger size when you click to view the full post, they've elected to re-load a smaller-resolution copy and show that instead. (See Note 1)
+
+There is one exception to the above, and that is with images that are exactly 1:1. Any perfectly square image always display the primary image on the web UI.
+
+On the app, it seems that just about every part of the UI switches between displaying the primary image and scaled copies, depending on various parameters, among which I believe is the display resolution. However, the app also aggressively caches images for reuse, so if viewing images on a multi-screen device (such as a foldable phone), while using the larger inner screen may prompt Instagram to load higher-resolution images, it will not do so for any images that were recently first viewed on the outer screen unless you delete the app cache first. Unfortunately, the app is much harder to pick apart than the web UI, so I can't say too much about the exact behavior here. The exception for 1:1 images seems to be in place on the app as well, but I can't definitively say that this is the case with the same level of confidence.
+
+While everything I've said in this section so far mostly applies equally to both uploading from the web UI and the app (remember, even if you upload an image from the app, what I said above about the web UI applies to everyone viewing your image from the web), there are some small differences here and there with uploading from the app. That being said, there's also one huge difference that completely overshadows all the smaller differences and makes it a waste of time to discuss them here at all: All images uploaded through the app are heavily compressed.
+
+When uploading an image from the app, it will be scaled down to fit the max limit if necessary (remember that unlike on the web UI, this is 1440 px wide across the entire aspect ratio range when using the app), and then no matter what, it will have heavy compression applied to it. Whether the primary image or a downscaled copy is displayed, both images will have far more compression applied to it than had the same image been uploaded from the web UI. This compression added by the app is even worse than the compression added when generating scaled copies (and stacks with it as well), and it can even result in a visible color shift in some photos. (See Note 4)
+
+Of course, no discussion about how images are presented on Instagram would be complete without addressing one of its defining features: the profile grid. Thankfully, with the recent update that prompted this re-write of my guide, Instagram has come to their senses and extended the allowed aspect ratio for images to 3:4, matching the aspect ratio of images in the profile grid. This means that you can avoid any part of your image being occluded in the profile grid by cropping to 3:4 in advance. If you'd like to upload images in wider aspect ratios and want to know how much of your image will be occluded on the profile grid, you can use the formula (W - ((3 * H) / 4)) / 2 to calculate this, where W and H are the width and height of the image, respectively. For example, for a 4:5 image measuring 1440 x 1800, (1440 - ((3 * 1800) / 4)) / 2 = 45, so 45 px from both the left and right sides will be occluded in the grid. If uploading an image taller than 3:4 (remember that the vertical aspect ratio limit when uploading from the web UI is 3:4.04), use the formula (H - ((4 * W) / 3)) / 2 instead to calculate how many pixels will be occluded from the top and bottom of the image. There are other ways to ensure your images are fully visible in your profile grid, but those will be discussed in the next section.
+
+Part 3 - Suggestions & Best Practices
+Parts 1 and 2 mainly focused on presenting the facts of how Instagram functions without much discussion about what you should actually do with that information. Part 3 will shift gears and instead focus on what these facts should actually mean to you, and I'll offer some suggestions on how to best work with them.
+
+The first item to consider is whether you should use the app or the web UI to upload your images. My suggestion here is rather straightforward: Never use the app to upload images. In terms of quality alone, there's absolutely no reason to do so. You're limited to a (slightly) narrower range of aspect ratios, you're limited to a much smaller resolution for images wider than 1:1 (and even more so for images wider than 3:2), and no matter what you do, you can't avoid the additional heavy compression (which is quite ironic considering that the aforementioned Help Center article starts with "When you share a photo on Instagram, regardless of whether you're using Instagram for iPhone or Android, we make sure to upload it at the best quality resolution possible").
+
+From a functional perspective, you may argue that some features are available when uploading from the app that aren't available when uploading from the web, however, most of those features can still be worked with in some way or another. For editing, you could do much of the same editing in a plethora of other tools before uploading to Instagram (and they would likely yield better results anyway). Besides the editing tools, the only other significant feature that's missing on the web UI is adding music, but this can be done from the app after posting.
+
+And lastly from a practical perspective, Instagram's website can actually be installed to your phone as a PWA, which makes the web version of Instagram function as any other installed app on your phone. This version of Instagram can even be installed side-by-side with the native app, you can still switch to it when you need functions that are only available there. As such, even when on your phone, it's just as easy to use the web UI to upload images, and there remains little reason not to.
+
+u/NoirAngelPhotography - Close-up of an image uploaded via the app. The image was downscaled to 1080 px wide before uploading.
+Close-up of an image uploaded via the app. The image was downscaled to 1080 px wide before uploading.
+u/NoirAngelPhotography - Close-up of the same image, this time uploaded through the web browser. Notice the watermark is much clearer, and there is less artifacting around the text (and everywhere else). Also notice that the app compression is so bad that it actually resulted in a color shift, making the first image appear visibly more purple-tinted. Both screenshots are of the primary image, not a scaled copy.
+Close-up of the same image, this time uploaded through the web browser. Notice the watermark is much clearer, and there is less artifacting around the text (and everywhere else). Also notice that the app compression is so bad that it actually resulted in a color shift, making the first image appear visibly more purple-tinted. Both screenshots are of the primary image, not a scaled copy.
+Due to the significant downsides of uploading via the app, going forward, I'll be assuming you're using the web UI to upload your images.
+
+The question of how you should handle resolution is also fairly straightforward, though a bit more nuanced than with the previous matter. The key here is to remember that while all images uploaded to Instagram are compressed to some degree, any scaling Instagram does adds further compression to the image (more so than what a well-coded scaling function would add). You can (and should) avoid this extra compression to by scaling the images yourself—before uploading them—to a specific resolution that won't trigger Instagram's own scaling. This works because a good image editor can scale images much better than Instagram can, while adding significantly less compression. However you have two choices for how to approach this.
+
+Let's assume you've already picked an aspect ratio for your image (though we'll get more into how you should go about doing that later). Your first choice would be to simply pick the highest allowed resolution for the aspect ratio of your image (as described in Part 1). This has the benefit of the highest-quality and highest-resolution version of that image that Instagram currently allows getting saved as the primary, and that primary image being shown wherever possible, as discussed in Part 2. Unfortunately though, as also discussed in Part 2, some parts of Instagram's UI are hard-coded to only show scaled copies, and unless the primary has a width of 1080 px or less, it never has a chance of being shown in these areas. However, if in the future, Instagram decides to improve their service and load the primary images in more places, having gone with this option means that the content you upload today may one day be shown using the primary image across more parts of their service.
+
+Technically, using any resolution less than the highest allowed resolution (for a given aspect ratio) would also avoid that initial scaling, but there's little reason to do so, as you'd just be sacrificing resolution for nothing in return. That is, until you reach a horizontal width of 1080 px. As discussed in Part 2, when a scaled copy is requested, the primary will be used instead if the primary's resolution is no more than the width of the scaled copy being requested. Since 1080 px wide is the largest scaled resolution possible, keeping your uploads at a width of 1080 px means there's a chance that the primary version will be shown when scaled copies are requested, but remember that this is not a guarantee, as it's always possible that scaled copy being requested is that of an even smaller size.
+
+Personally, I go with the first option, mostly in the hopes that Instagram one day utilizes the primary images across more of their UI. Also, while the scaled versions do have more compression, it's (in my opinion) not so bad, and really only immediately noticeable with test images. With normal photographs, it's definitely noticeable if you're looking for it, but it's no where near as bad as other sources of compression (like uploading from the app).
+
+u/NoirAngelPhotography - Close-up of an image that was scaled to 1440 x 1818 (within the resolution limit for its aspect ratio) before uploading. This is the primary version. Notice that there are minimal compression artifacts around the text.
+Close-up of an image that was scaled to 1440 x 1818 (within the resolution limit for its aspect ratio) before uploading. This is the primary version. Notice that there are minimal compression artifacts around the text.
+u/NoirAngelPhotography - Close-up of an image that was scaled to 4000 x 5050 (well outside the resolution limit for its aspect ratio) before uploading. This is the primary version. Notice the added artifacting around the text.
+Close-up of an image that was scaled to 4000 x 5050 (well outside the resolution limit for its aspect ratio) before uploading. This is the primary version. Notice the added artifacting around the text.
+Before we get into how to pick what aspect ratio to use, you first have to decide how much you care about the look of your profile grid, and if you want to go out of your way to prioritize it, as your choices will vary depending on that. If you don't care too much about the grid and your main priority is the quality of your individual posts, then my advice is pretty simple: Just pick whatever aspect ratio you'd like for your image (whether that's leaving it as-is or cropping it), as long as it's within the range of allowed aspect ratios, and stick to the suggestions above for the resolution. If you want to give all your images a consistent look, you could crop them all to the same aspect ratio too. Or just pick an aspect ratio that works best for each image. You could be more strategic about this as well. For example, remember that from 3:2 to 1:1 your maximum resolution is actually going down from 2160 x 1440 to 1440 x 1440. Therefore, unless you really want to highlight a specific part of the image, it might not make much sense to upload a wide-angle landscape shot as a square image, especially if much of the top and bottom of the image is less-interesting sky and ground. Cropping to a 3:2 frame would allow you to upload at a higher resolution.
+
+But what you should never do is upload an image outside of the allowed aspect ratio range and crop it during the upload. Remember that if you try to upload an image that is too wide or too tall, your only options for the crop will be either using one of the preset aspect ratios or using Original, which will force you to either extreme of 27:14 or 3:4.04, whichever is closer. In any case, this isn't optimal, as you should be exporting your images with a resolution to match your aspect ratio as discussed above.
+
+On the other hand, if you do wish to prioritize your grid, you're left with two choices:
+
+Cropping and scaling your image to a supported aspect ratio and resolution before uploading (if necessary) and then using the new "Adjust preview" tool
+
+Adding padding to your image before uploading
+
+The first option here starts as before, by cropping and scaling your images to an allowed aspect ratio and resolution combo. But rather than being done there, you then use the new "Adjust preview" tool to further customize the look of your profile grid. This is only available on the app, however, so you'll have to first upload your image from the web UI, then use the tool on the app. There are two ways you can use this tool, but keep in mind that this won't be a how-to guide for the tool itself, just an explanation of what can be accomplished by using it.
+
+One issue that comes up quite frequently is that the center of the image isn't always the most important part, or the part you want to draw attention to. But by default, Instagram previews the center of the image on your profile grid. This is especially problematic for wider aspect ratios where more of the image gets cut off. The "Adjust preview" tool can be used in this case to change what part of the image gets previewed on your grid.
+
+The other way you can use the "Adjust preview" tool is to automatically add padding to your image, although this feature is rather buggy at the moment. This is supposed to fit your image within a 3:4 frame and add white or black (you can choose) to the empty space to fill out the frame. Then, when someone sees that image on your profile grid, the whole image is visible, not just a zoomed-in preview of one part of it. For any image with an aspect ratio wider than 3:4, this results in having white or black padding on the top and bottom sides. For any image with an aspect ratio taller than 3:4 (again, remember that the vertical aspect ratio limit when uploading from the web UI is 3:4.04), this results in having white or black padding on the sides of the image.
+
+However, it currently only behaves this way on the web UI. On the app, any image with this padding feature enabled behaves differently depending on the aspect ratio and orientation of your device's screen (although it's only possible to load Instagram in landscape by forcing the app to rotate with other apps, and I'm not sure if this is possible on iOS). If the app's aspect ratio is approximately 1.06:1 or wider, it makes your image much smaller than it needs to be, adding a thick border around all sides. However, if your app's aspect ratio is taller than this, it instead makes your image too big, cutting off parts of it and adding the white or black padding to the remaining space (if any). The further your app's aspect ratio strays from that 1.06:1 aspect ratio, the more exaggerated these effects become. (See Note 7)
+
+Therefore I can't really recommend using this feature until fixes have been rolled out. It is worth noting here that were the feature working correctly, however, a big benefit of using it would be that images between 27:14 and 1:1 could be fully visible on the profile grid while still taking advantage of their higher maximum resolutions, something that the next option does not allow. Even if it worked correctly though, there would be some downsides. For one, you can only enable this on posts one at a time, so it's quite a time-consuming process. Another downside is that the padding is limited to a static black or white color that you determine when turning it on. As Instagram may be used in light mode or dark mode, the color you pick might not look the best, depending on who's viewing your profile.
+
+The second option is my personal favorite, but while it comes with some major benefits, it does come with some downsides worth noting too. However, a better understanding of how to actually implement this option is needed first.
+
+Since the reason for doing this in the first place is to ensure that the image is fully visible (without getting cut off) on the profile grid at the best possible quality, we first have to determine what resolution is needed to maximize the resolution of the area of the image shown on the profile grid. Thankfully, Instagram has again made this much simpler now with the added support for 3:4 images. While technically, you could upload images up to 3:4.04, doing so has little benefit here as the extra vertical height will simply be occluded on the profile grid. This makes the optimal resolution for uploading 1440 x 1920, the largest supported resolution at 3:4. Alternatively, you use a resolution of 1080 x 1440 if you want to limit yourself to 1080 px wide images for the reasons mentioned earlier, but I'll focus on using the larger resolution here. The aspect ratio of 3:4 exactly matches the aspect ratio of photos previewed on the profile grid, so images uploaded at this ratio will be fully visible on the grid without any occlusion. By scaling your image to fit within a 1440 x 1920 canvas, centering it, and filling any remaining space as you wish (with a solid color, some design, etc.), you're left with an image you can upload to Instagram which will contain your original image inside and ensure that it will be fully visible on your profile grid. If, for whatever reason, you wanted to use a canvas of a different aspect ratio than 3:4, you can use the formulae given at the end of Part 2 to calculate how much of the canvas will be occluded on the profile grid, and scale your original image to fit within the visible space at the center of this canvas, and again fill the surrounding area with whatever you'd like. However, as I'm about to discuss, there's little reason to do this.
+
+The biggest downside to this method is that you'll be more limited in terms of resolution (for both the final image you're uploading and the original image contained within). Using a canvas of any aspect ratio wider than 3:4 would result in much more of the sides of the image being occluded on your grid (and likewise for the top and bottom of your image if you go taller than 3:4, though to a much lesser extent since the limit is only 3:4.04), thereby reducing the resolution of the space in the center that holds your original image even further, so 1440 x 1920 is really your best option here. Of course, your original image is now capped to a maximum horizontal resolution of 1440 px. While that's the same as the maximum horizontal resolution for images between 1:1 and 3:4.04 (if you were uploading the original directly), if your original image had a wider aspect ratio than that, remember the maximum horizontal resolution can scale all the way to 2160 px.
+
+Another potential downside is that if Instagram changes their aspect ratio and resolution limits, or changes how profile grids work in the future, your older posts might not be optimized for the new standard, similar to the issue that those who optimized their profile for a 1:1 grid are now facing with the move to a 3:4 grid.
+
+There are however, several benefits to using this method over the "Adjust preview" feature's padding, even ignoring the fact that the latter isn't properly implemented yet. As the "Adjust preview" option must be applied to a photo after uploading it to Instagram, that means you're limited to photos within the allowed range of aspect ratios. When adding the padding yourself, since the final image will always be 1440 x 1920, your original photo in the center can be any aspect ratio you want. You also have the freedom to make this padding any color you want, or even a design or pattern, rather than just black or white. Lastly, with some tools, it's possible to process all your photos in bulk for this method so that you don't have to manually go through this process for each photo.
+
+If you'd like an example of this method in action, feel free to take a look at my own Instagram profile. In my case, I've elected to use a blurred copy of the original image as the padding, but I've also limited the area for my original image even further by an additional 50 px on each side. That's why none of my original images actually touch the edge of the frame in the profile grid. I use a script that automatically processes my Lightroom exports to generate these images. I have a different post with more details about this, but it's still very much a work-in-progress.
+
+Part 4 - Misc. Thoughts & Addressing Common Misconceptions
+This final part will mostly be just a collection of thoughts I had while writing the above, as well as addressing some common misconceptions that I've come across.
+
+While I didn't mention it at all in this post, with the exception of the quote at the very beginning, Instagram does claim to have a lower limit for resolution as well. That being said, as I'm never planning on uploading an image near that limit, I've never bothered testing how accurate Instagram's claim is regarding that, and how it might change based on aspect ratio, if at all.
+
+Related to that—throughout this post, I've referenced scaling almost exclusively in the context of downscaling. That's because the highest resolution you can post on Instagram would be a 3:2 image at 2160 x 1440 for landscape, and a 3:4.04 image at 1440 x 1939 for portrait. Those are equivalent to approximately 3.1 megapixels and 2.8 megapixels respectively, and any modern camera, whether it's a smartphone camera, or a dedicated camera, is shooting at much higher than that. You'll almost never run into a situation where upscaling for Instagram (or any social media for that matter) is necessary.
+
+The idea that 1080 px is the maximum horizontal resolution for images on Instagram can be found all over the internet, and is one of the driving forces behind my writing of this post. So many people are making all sorts of claims about how Instagram works, but those claims are almost never backed up by any sort of rigorous testing. In the case of the rumored 1080 px horizontal limit, one common explanation I've heard from multiple sources to explain why, when using the browser's developer tools, you can see that some images have a larger resolution than that is that Instagram is simply scaling up images to 1440 px wide, and that if you upload a 1440 px-wide image, Instagram first downscales it to 1080 px wide and then re-scales it back to 1440 px wide. It's so simple to test that it isn't true, provided you're looking in the right places once the image is uploaded.
+
+u/NoirAngelPhotography - Screenshot of a test image as seen from the profile grid
+Screenshot of a test image as seen from the profile grid
+This test image was created with a resolution of 1440 x 1818. I've taken a screenshot of the image as it appears in the profile grid and left the hover overlay in so you can see where it's from. The lines on the left were all drawn 1 px wide and 1 px apart. If the image were downscaled at any point before being shown here, regardless of if it were re-scaled back to 1440 px wide, you would not be able to make out the level of detail in those lines that you can see clearly here (though note that Reddit will compress this screenshot somewhat).
+
+A piece of advice you'll run into quite often is that you should export your JPEGs at a quality less than 100% as a way to avoid Instagram applying their own compression. I've tested this quite extensively and found it to be completely unsubstantiated. Uploading a lower quality JPEG only results in whatever compression Instagram would've added (as described extensively throughout this guide) being added on top of the compression you've now added.
+
+Similarly, I've seen various recommendations that images be exported at specific DPIs (or PPIs—the two are distinct but the difference is not meaningful for this discussion, and I'll be sticking to "DPI"). DPI alone has no effect on the quality of digital images. DPI is a tool for converting between physical and digital dimensions and only exists as a numerical value in EXIF data that has no impact on the graphical data in any way. Situations where DPI matters include:
+
+When scanning a physical item, the higher the DPI, the more pixels are used per inch of the physical item when scanning, resulting in an image that has a larger resolution.
+
+When creating art using vector graphics on a canvas that corresponds to physical dimensions (e.g. 4" x 6"), the DPI set when exporting this art as a raster image (such as a JPEG) will determine the resolution of the raster graphics file.
+
+When creating a blank digital canvas in a raster graphics software (like Photoshop) for artwork intended to be displayed at a specific physical dimension, the appropriate DPI is set (based on intended viewing distance from the physical artwork) to determine the ideal resolution of the digital canvas.
+
+When considering printing an existing image, a DPI appropriate for the intended viewing distance of the printed image can be used as a guideline to determine the ideal physical dimensions that the image can be printed at.
+
+As you can see, when the resolution of an image is already set, DPI has absolutely no impact on the image, other than in the last example where it's used to determine the ideal physical print size for that image. As we're talking about photographs with set resolutions, and uploading to a digital service where print is never a factor, DPI has absolutely no impact on anything we're doing, and will not affect the quality of images uploaded to Instagram in any way.
+
+If you look around the internet enough, you might find some people claiming that you can append /media?size=l to a post to get a link to the largest quality version of an image. It doesn't take much testing to prove that this is not true. From my testing, it almost always grabs a copy that is 1080 px wide, which may be the largest if the image was uploaded at 1080 px wide, but for any image uploaded larger than that, it's simply the 1080 px-wide copy of the image discussed in Part 2.
+
+​I've been asked a few times if there's a difference in quality when using PNGs. Based on my testing, there's quite a noticeable difference in quality. The order of quality when viewing on Instagram after upload from best to worst was:
+
+Web-uploaded JPG
+
+Web-uploaded PNG
+
+App-uploaded PNG
+
+App-uploaded JPG
+
+Footnotes:
+
+Footnotes have been moved to the stickied comment below!
+
+
+Upvote
+239
+
+Downvote
+
+129
+Go to comments
+
+Share
+Join the conversation
+
+Sort by:
+
+Q&A (Default)
+
+Search Comments
+Expand comment search
+Comments Section
+u/NoirAngelPhotography avatar
+NoirAngelPhotography
+MOD
+•
+1y ago
+•
+•
+Edited 1y ago
+The changelog and footnotes can be found in the replies to this comment!
+
+
+UpvoteVote
+Downvote
+
+Share
+
+
+3 more replies
+kellard27
+•
+1y ago
+•
+Edited 1y ago
+What an in-depth case study! I just tried this test on zone 1 and 3 with an aspect ratio of 16:9 and 4:5, respectively.
+
+On the zone 2 portrait image, first I exported 2 versions of the same file: #1 long edge is at 1440p, #2 long edge is at 1080p. I uploaded the 1440p using the web client, then uploaded the same 1440p and the 1080p using the app. In this case when viewed on the computer, tablet, and the phone, the 1440p web-client-uploaded version was "displayed" with the least compression.
+
+On the zone 1 landscape image, first, I exported 3 versions of the same file: #1 long edge is at 2160p, #2 long edge is at 1440p, #3 long edge is 1080p. I uploaded everything using the web client then looked at the results using the same computer (web client), a tablet (app), and a smartphone (app). Basically in all viewing devices, the 1080p version "displayed" with the least compression. It is likely a victim of your noticed 1080p behavior. EDIT<start> I just cleared the app's cache on my tablet and phone. The phone still follows the same observation, that the 1080p version looks the best. BUT, the tablet (which has a 2560x1600 resolution) now displays the 1440p version the best. So it really follows your observation that the app displays photos depending on the resolution. It's just their downscaling are terrible and generally it's better to just upload everything with a width of 1080p. EDIT<end>
+
+I also just recently noticed this behavior because I uploaded a 3:2 photo with the long edge at 2048p using the instagram web client, then shared also to facebook. Again, the instagram web client and apps both displayed horrendous amount of compression BUT the facebook web client and app displayed significantly low compression.
+
+
+Upvote
+5
+
+Downvote
+
+Reply
+
+Share
+
+
+2 more replies
+u/Zealousideal-Ad7104 avatar
+Zealousideal-Ad7104
+•
+2y ago
+VERY informative. A question about “adjust preview” though. When taking an old square photo, and selecting “Fit”, does it truly show edge to edge in the grid, or is there still the slight cropping on the right and left sides?
+
+
+Upvote
+17
+
+Downvote
+
+Reply
+
+Share
+
+u/NoirAngelPhotography avatar
+NoirAngelPhotography
+OP
+•
+2y ago
+•
+Edited 2y ago
+I've been meaning to clarify the bit on that but haven't gotten around to it yet. The main issue is that any image using the "fit" mode in "Adjust preview" only actually benefits from it for people viewing the grid from the web client. On my Android phone, I've found the behavior to be rather inconsistent. Sometimes it'll add padding that's way too thin to the top and bottom, resulting in most of the photo still getting cut off. Other times, it'll will make the photo *tiny* and fill most of the frame with a border on all sides for no reason. Sometimes it even causes the photo to be zoomed in further and have even more parts of it cropped off. It also seems to be affected by the aspect ratio of the app (so device-dependent). There's not really a good reason to dive in any deeper about exactly how this feature is bugged, other than to say that it is, and that I don't recommend using it at this point.
+
+When they get around to fixing it, it should look exactly how it appears when actually using the "Adjust preview" editor.
+
+
+Upvote
+3
+
+Downvote
+
+Reply
+
+Share
+
+
+8 more replies
+u/sadteletubbie avatar
+sadteletubbie
+•
+1y ago
+I was able to upload an 2048x2048 px image to instagram using Meta Business Suite
+
+I created a new profile to test this sorts of things! check it out
+
+https://www.instagram.com/salty3254/
+
+
+Upvote
+5
+
+Downvote
+
+Reply
+
+Share
+
+u/sadteletubbie avatar
+sadteletubbie
+•
+1y ago
+And I was able to upload an 1440 x 1920 image using web ui!
+
+
+Upvote
+3
+
+Downvote
+
+Reply
+
+Share
+
+
+1 more reply
+
+1 more reply
+u/FOXHOUND142_52 avatar
+FOXHOUND142_52
+•
+1y ago
+It seems that the reasons you provide for pre-scaling the short edge of your (let's say 4:5) image to 1440p rather than 1080p are:
+
+1. To put the highest possible resolution image that Insta can support on their servers in the hopes of a software update in the future;
+
+2. To take advantage of the instances where the user's screen is able to show a 1440p image;
+
+21: And if Insta downscales to 1080p for the user, so be it because it's unpredictable/nonsensical when that happens and thus worth it to show X percentage of users the 1440p image.
+
+I have follow-up questions. My personal preference is to only care about the ~48 hours followers typically have to see my post on their feed, and I only care about users who access Insta on their single screen phones.
+
+a. For my above preferences (which I suspect are pretty common), would you then suggest pre-scaling to 1080p since you have stated it's very rare for any phone to display the full 1440p image?
+
+b. For phone users, what would you guess is the X percentage referenced in Question 2********1?
+
+c. From Note 2:
+
+On the app, it seems that just about every part of the UI switches between displaying the higher-resolution image and fetching a lower-resolution copy, depending on various parameters, among which I again believe is the display resolution.
+
+If available, can you provide a list of the "various parameters" other than the display resolution?
+
+d. Have you tested uploading 1440p and 1080p versions of a test image, then viewing them in both 1440p and 1080p on a single screen phone? I wonder if the compression on the 1080p version is low enough that the quality difference is negligible
+
+And thank you for putting all other Instagram quality guides to shame with an actual empirical study.
+
+
+Upvote
+4
+
+Downvote
+
+Reply
+
+Share
+
+
+1 more reply
+poorlyOiledMachina
+•
+2y ago
+if you upload through the ''meta business suite" (business.facebook.com), width and height are capped at 2048, and inspecting them on the profile grid does actually show a resolution of 2048x2048. I tried uploading the same 2048x2048px image, as a png,a jpg with 100% quality, and a jpg with 95% quality. the files went from 9.5mb png->2.06mb jpg, 8.3mb jpg->2.05mb jpg, and 4.5mb jpg -> 1.08mb jpg respectively. I found no difference in file size uploading the same images in a post with multiple  images or on their own. Unless the image is in zone 1, this method will have the highest resolution. 
+
+
+Upvote
+3
+
+Downvote
+
+Reply
+
+Share
+
+
+2 more replies
+Shuihoppy
+•
+1y ago
+Thank you so much! This is incredibly helpful
+
+is there a notable difference when exporting with 100% Quality (no compression) and let's say 70% Quality? (in Lightroom)? This changes the file size drastically (for 2160x1440, it's 2.44MB vs 821KB)
+
+My assumption is that 100% Quality is best, but I saw someone said that 70% avoids extra compressing by instagram
+
+2) Do you have a Definitiveish Guide on Instagram Video Posting? Or know where I can find a reliable guide.
+
+
+Upvote
+3
+
+Downvote
+
+Reply
+
+Share
+
+
+2 more replies
+u/Technical_Working289 avatar
+Technical_Working289
+•
+2y ago
+This is extremely useful and you did a tremendous job.
+
+I have a few questions regarding the web UI (which would be my preferred way uploading since I edit my shots on my PC).
+
+Does this apply across the board regardless of the browser used? My intuition says that it should, but I have no idea if this is actually handled equally across different browsers, as well as across different OS (Win/Mac?).
+
+Maybe even more pertinent to the entire subject - how do these web UI uploads affect the viewing experience on mobile devices i.e. viewing in the app? I would reckon most of the people accessing instagram are accessing it through the smartphone app, so could better quality actually do a disservice here if it's not displayed in the best way? The reason I ask this is is because I recently posted something through the web UI and while on the web UI it looks as it should (nice and sharp, no visible artefacts), it looks worse than my recent app uploads when viewed within the app. It's as if the app isn't fetching that best quality version, and is visibly compressed and artefacted, lacking detail. This is across 3 different smartphones. I might take a look on some other phones some of these days to see if this is in any way tied to screen resolution or app version or even OS version (whether it's Android or iOS).
+
+
+Upvote
+4
+
+Downvote
+
+Reply
+
+Share
+
+
+5 more replies
+u/-Neoverse- avatar
+-Neoverse-
+•
+2y ago
+So what's with the "high-quality upload" option in Stteings > Account > Data usage ?
+
+It's an option only available through the app settings, not on the web UI. But even with this option activated, uploads from the app are bad ?
+
+
+Upvote
+3
+
+Downvote
+
+Reply
+
+Share
+
+
+1 more reply
+u/paulchiefsquad avatar
+paulchiefsquad
+•
+1y ago
+So if I understood correctly if I want to upload on PC using the maximum resolution on Instagram I need to crop the photo to 3:2 and resize it to 2160x1440px ?
+
+
+Upvote
+2
+
+Downvote
+
+Reply
+
+Share
+
+
+4 more replies
+mb-photo
+•
+2y ago
+This is super useful, thank you!
+
+I've been looking into in myself, but Instagram makes it so hard to find out how exactly it works.
+
+If I understand correctly:
+
+I only post photos in 4:5 and 3:2 aspect ratio and I upload from PC.
+
+I've been uploading in 2160 x 2700 (4:5) and 2160 x 1440 (3:2).
+
+I should change the 2160 x 2700 (4:5) to 1440 x 1800, right?
+
+I just checked the developer tools and the images are indeed 1440 x 1800 (4:5) and 2160 x 1440 (3:2).
+
+The only thing is - I'm pixel peeping and I just can't see any difference in quality between the uploaded 2160 x 2700 (4:5) (which was downscaled by Instagram) and the 2160 x 1440 (3:2) (which wasn't downscaled).
+
+So are you sure downscaling changes the quality? If take 2160 x 2700 jpeg and and compress and resize it to 1440 x 1800 vs. if I take 1440 x 1800 jpeg and just compress it without resizing, I'm I not gonna end up with the same result?
+
+Could you test uploading the same image with the 1 px lines in 2160 x 2700, then uploading it in 1440 x 1800 and download both after upload to check for any differences?
+
+If the unscaled 1440 x 1800 ends up being better quality, that would be a definitive proof.
+
+I would test it myself but don't want to freak out my audience. :-D
+
+
+Upvote
+1
+
+Downvote
+
+Reply
+
+Share
+
+u/NoirAngelPhotography avatar
+NoirAngelPhotography
+OP
+•
+2y ago
+•
+Edited 2y ago
+On PC, maximum portrait resolution is 1440 x 1818. Yours are getting scaled to 1440 x 1800 because you've already cropped them for 4:5.
+
+You can't make an image that has 1 px lines in 2160 x 2700 and downscale it to 1440 x 1800. Well you can, but doing so results in the total loss of all detail that would be meaningful for a test that involves uploading images of 1 px lines in the first place.
+
+Besides, I've already tested this extensively, and I can guarantee that any images larger than the maximum allowed resolutions have additional compression applied in Instagram's downscaling process.
+
+
+Upvote
+4
+
+Downvote
+
+Reply
+
+Share
+
+
+4 more replies
+u/the_d4nger avatar
+the_d4nger
+•
+2y ago
+Is quality the same with png and jpeg uploads?
+
+
+Upvote
+1
+
+Downvote
+
+Reply
+
+Share
+
+
+2 more replies
+[deleted]
+•
+1y ago
+•
+Edited 1y ago
+Comment removed by moderator
+
+
+Upvote
+1
+
+Downvote
+
+Reply
+
+Share
+
+
+1 more reply
+[deleted]
+•
+2y ago
+Comment deleted by user
+
+
+Upvote
+Downvote
+
+Reply
+
+Share
+u/NoirAngelPhotography avatar
+NoirAngelPhotography
+OP
+•
+2y ago
+There's no reason for the browser you use to make any difference here. It's more likely that Instagram has determined that different scaling factors should be used for those images for whatever reason, and the behavior you're seeing on your end won't necessarily be representative of the experiences of every person who looks at your uploads. I performed and verified the results of all my testing on multiple platforms, browsers, and devices, including both desktop and mobile browsers. To be sure, I tested this specifically again and will add screenshots as replies to this comment.
+
+For what it's worth, I also did specifically note in my post that square images are exempt from resolution scaling.
+
+Also worth noting that the compression due to rescaling will never be as bad as the compression due to uploading via the app, espeicially since the latter also introduces a hue shift.
+
+
+Upvote
+3
+
+Downvote
+
+Reply
+
+Share
+
+
+8 more replies
+u/ImJonAndILikePlanes avatar
+ImJonAndILikePlanes
+•
+1y ago
+Haven't tried it personally, but according to some posts it looks like IG now allows 3:4 as it's tallest ratio. Any updates to resolution?
+
+
+Upvote
+1
+
+Downvote
+
+Reply
+
+Share
+
+
+1 more reply
+u/a_spectt avatar
+a_spectt
+•
+6mo ago
+I followed this guide and the quality definitely improved when I post on Instagram. However, I recently discovered that Instagram now allows a whopping max of 4096px (at least for portrait crops like 3:4 and 4:5 as I have not tested anything other than that), which actually makes a noticeable difference when viewing on mobile. (Though HDR posts seem to have way more compression compared to normal SDR photos).
+
+I haven't done any technical testing, but my second account doesn't seem to have this feature yet—HDR photos just display as regular SDR and only maxes out at 1440px, while my main account supports both. I’d love to know your take on this because it seems like a pretty big deal especially for photographers!
+
+
+Upvote
+2
+
+Downvote
+
+Reply
+
+Share
+
+
+6 more replies
+u/Qwerty_mp4 avatar
+Qwerty_mp4
+•
+2y ago
+Do you think posting from the “Meta business suite” would change anything from just posting from web? Because it keeps the carousel functionality from the app.
+
+
+Upvote
+1
+
+Downvote
+
+Reply
+
+Share
+
+
+3 more replies
+whkoot
+•
+1y ago
+I understand note 5. So 3:4 is accepted. Where did you find the maximum resolution of 1440? If you want no quality loss the width cant be over 1080px. So your maximum upload resolution (for vertical photo) is 1080x1440.
+
+"When you share a photo that has a width between 320 and 1,080 pixels, we keep that photo at its original resolution as long as the photo's aspect ratio is between 1.91:1 and 3:4 (a width of 1,080 pixels with a height between 566 and 1,440 pixels)"
+
+
+Upvote
+1
+
+Downvote
+
+Reply
+
+Share
+
+
+1 more reply
+sEMtexinator
+•
+1y ago
+I don't seem to be able to select and upload multiple images at once through the website version while on my android phone?
+
+
+Upvote
+1
+
+Downvote
+
+Reply
+
+Share
+
+
+1 more reply
+u/moon_knight_BE avatar
+moon_knight_BE
+•
+10mo ago
+Why do content creators still prefer to export images as srgb for instagram when majority of users have phones or even monitors that support larger colorspaces ?
+
+
+Upvote
+1
+
+Downvote
+
+Reply
+
+Share
+
+
+1 more reply
+Sea_Nefariousness790
+•
+2y ago
+So this was very helpful but I got a little lost with all the info. What are the optimal export settings/method for posting a portrait? Was it the 2x3 aspect ratio, 1440 long edge max, add screen sharpening, post via the Instagram PWA if using on a phone?
+
+Also does anyone know if you post via web can you go back later on mobile and add music to it? I know you can't add music via desktop version but I also know I can go back and add music to posts done on a phone. Don't really think it would be any different.
+
+
+Upvote
+9
+
+Downvote
+
+Reply
+
+Share
+
+u/thomasmargraf avatar
+thomasmargraf
+•
+2y ago
+Thank you for your post.
+
+I run both my private account aswell as a company account and I am always looking out to achieve the highest quality. I'm an Android user so I've noticed the lack of quality by posting from the app a while ago. It started when Instagram changed the options (as in: which types of filters you can use) once you have selected the image(s) you want to share. This is why I either post from the Web UI or the Meta Business Suite (haven't noticed a lack of quality there aswell).
+
+I didn't know about 4 : 5,05 being the highest possible aspect ratio on that end. Just tested it myself and yup, it does work. Thank you!
+
+Regarding iOS, I do have access to an iPhone SE from 2020 which I occassionally use when posting photos. Neither the Web UI, nor the Meta Business Suite allows for carousel posts with more than 10 photos. I can tell you that there's no difference in quality between posts from iOS and the Web UI. Posts coming from my Pixel 7 Pro and my Pixel 9 Pro have a significant lack of quality tho.
+
+It would be interesting to see if posts coming from different phone manufacturers have an impact on the quality of the images. As I mentioned, I only use Pixel-phones.
+
+
+Upvote
+4
+
+Downvote
+
+Reply
+
+Share
+
+u/alteredcalamity avatar
+alteredcalamity
+•
+2y ago
+I just checked and I don't believe you can add music to an IG post after uploading.
+
+
+Upvote
+1
+
+Downvote
+
+Reply
+
+Share
+
+
+5 more replies
+[deleted]
+•
+1y ago
+Comment removed by moderator
+
+
+Upvote
+1
+
+Downvote
+
+Reply
+
+Share
+
+
+2 more replies
+u/NoirAngelPhotography avatar
+NoirAngelPhotography
+OP
+•
+2y ago
+•
+Edited 1y ago
+If anyone with an iOS device wishes to help out with testing, please let me know, and I'll send over some test images that you can upload to any account you'd like so I can verify some things
+
+
+Upvote
+7
+
+Downvote
+
+Reply
+
+Share
+
+Pinguinina
+•
+1y ago
+Does using mixed formats/dimensions in an upload make a difference? So for example, if one image is 2160x1440 and one is 1800x1200, will these images still upload in the best quality for each image or should everything be uploaded at the same dimensions?
+
+
+Upvote
+1
+
+Downvote
+
+Reply
+
+Share
+
+
+1 more reply
+u/mirh avatar
+mirh
+•
+2y ago
+So.. Uh, I guess this is some really unorthodox discovery, but this being the definitive place for instagram resolutions it has to be stated.
+
+I was casually scrolling the media tab in firefox's page info, when I noticed there was one freaking 3216x5712 1.4MB picture among the others. After some tinkering I figured it was a reel cover photo (and I know for a fact that it must be that, because it's nowhere to be found when actually opening the post and it's not even in any of the frames of the video).
+
+
+Upvote
+4
+
+Downvote
+
+Reply
+
+Share
+
+u/focalreducer avatar
+focalreducer
+•
+10mo ago
+I have 24mp 3:2 photos, so I cropped them to 2160x1440 jpg after editing and uploaded them to Instagram via web.
+
+However, the photos look quite bad, the compression is clearly visible at a glance even on from phone.
+
+I used to upload photos (I didn't really optimize the resolution) from the Instagram Android app, and the pictures there are so much clearer, as if seeing through a veil.
+
+Am I doing something wrong? Or has Instagram changed already.
+
+
+Upvote
+4
+
+Downvote
+
+Reply
+
+Share
+
+Destyni-i
+•
+4mo ago
+•
+Edited 4mo ago
+UPDATE: I just did some extensive testing on my own, and it appears IG supports full res now (not sure the upper limit, but my 4k images remained 4k). If you go to Chrome DevTools (cmd + opt + I on Mac or ctrl + shift + I on Windows), click Network -> Img and refresh the page, then click on the line/thumbnail that corresponds with the image (can double-check it's the correct image in preview, as well as click the largest size one if there are multiple), then open in a new tab and alt-click Inspect, it'll show the full res the platform manages to display. On FB, it's capped at 2048p no matter the original res. On IG, it is literally the original res, whatever it may be. I've only tested for single files, not carousels, but this is amazing! 😮
+
+***
+
+I am blown away by this level of analysis; thank you so much!!! If I understand correctly then, a 4:3 image can be up to 1920 wide when uploading from desktop.
+
+May I ask though...how do you test what resolution IG ends up accepting and presenting? Unlike FB, I can't just download IG images to verify they've been compressed 2048p, for example. And if I use a third-party downloader like Inflact which promises the original size, they present width at 1080p if downloading from profile in grid view (as expected), and present original size (whatever the number) if using direct link. I did a bunch of testing with my own photos, and I'll get things back if 4k if I uploaded in 4k, meaning IG does preserve the original res details, even if it compresses in the process. This applies to completely random cropped numbers too, so I can assure 4k is not something I simply selected. I trust you and everyone else though, that the 4k image is not necessarily displaying as 4k on the website.
+
+Thus, how does one verify it's 1440p or 2160p etc.? I would hate to downsample needlessly, especially if the original res details are somehow preserved, much to my surprise.
+
+Thank you again!
+
+
+Upvote
+2
+
+Downvote
+
+Reply
+
+Share
+
+TheGamingWIZ
+•
+3mo ago
+•
+Edited 3mo ago
+I just did a quick test on a 3:2 (landscape) test pattern photo. I uploaded 3 versions via web:
+
+3840 x 2160 - original res
+
+2160 x 1440 - max zone limit
+
+1080 x 720 - "ideal" resolution
+
+I will be referring to them by their width px.
+
+This is what I observed
+
+Viewing on the phone app:
+
+1080 looks the best with least compression
+
+2160 has compression artifacts as stated in the main post (though only noticeable when zoomed in).
+
+3840 looks the worse
+
+Viewing on the web:
+
+This is a completely different story,
+
+On the profile page, the results are the same as above on the phone, however, if I open the post in a separate tab, the 3840 is viewable at the original resolution it was uploaded, making it by far the sharpest, followed by 2160 then 1080. I don't know what the criteria for that is or how it affects other zones and aspect ratios. I am using a 1080p monitor, and the behaviour is same on Brave (chromium) and Firefox.
+
+And that is also true on the Instagram website / PWA on the phone.
+
+Conclusion: I assume most people use Instagram app on their phones, so 1080px width would be the best looking for the majority, but I think I will take the middle ground and upload at each zones' max resolution despite the added compression artifacts, it looks pretty similar to the "ideal" 1080px, but with the benefit of higher resolution if someone were to view on web in a separate tab. And noting that using a test pattern is probable the worst case scenario.
+
+I will be uploading at 1080px width, until Instagram changes the viewable quality on phones I guess.
+
+Edit: Changing the conclusion because I uploaded a regular photo to see the difference between the 1080px and 2160px width, I much prefer the 1080px when viewing on the phone, the compression on 2160px width is quite noticeable when zoomed.
+
+
+Upvote
+2
+
+Downvote
+
+Reply
+
+Share
+
+The_No_Drama_Lama
+•
+1y ago
+This has all been very insightful, though exhausting to read and understand, could you perhaps specify for me what the highest possible resolution, uploading via the web UI would be for a 4:3 image, as I want my images to not be cropped in any way in my grid?

@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PixelPerfect</title>
+<style>body{font-family:system-ui,sans-serif;background:#0e1116;color:#e3e6ec;max-width:34rem;margin:3rem auto;padding:0 1rem}
+a.btn{display:inline-block;background:#7cb7ff;color:#00315c;padding:.9rem 1.4rem;border-radius:12px;text-decoration:none;font-weight:600}
+small{color:#b3bac8}</style></head>
+<body><h1>PixelPerfect</h1>
+<p>Offline photo optimizer for Android. Open this page on your phone and tap download. After the first install, the app updates itself from here.</p>
+<p><a class="btn" href="PixelPerfect-debug.apk">Download the latest APK</a></p>
+<p><small id="v"></small></p>
+<script>fetch('version.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{document.getElementById('v').textContent='Latest: version '+j.versionName+' (build '+j.versionCode+')'}).catch(()=>{})</script>
+</body></html>

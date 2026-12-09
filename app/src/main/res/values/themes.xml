@@ -1,0 +1,8 @@
+<resources>
+    <style name="Theme.PixelPerfect" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/pp_bg</item>
+        <item name="android:colorBackground">@color/pp_bg</item>
+    </style>
+    <color name="pp_bg">#0E1116</color>
+    <color name="ic_bg">#1B4F72</color>
+</resources>
